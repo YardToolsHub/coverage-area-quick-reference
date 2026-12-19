@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubic Yard Coverage Area Lookup: Depth, Bags, Metric &amp; Lot Coverage</title>
+<meta name="description" content="Quick-lookup tables for how much area a cubic yard covers at any depth, cubic yards needed per area, bag coverage, metric equivalents, and building/lot coverage formulas.">
+<style>
+:root{--paper:#eef2f4;--panel:#fff;--ink:#14232b;--muted:#4b5d66;--line:#c5d1d7;--soil:#6b4a2f;--grass:#2b6a3d;--grassbg:#e3f0e6;--warn:#8a4b0f;--warnbg:#fdf1de}
+@media (prefers-color-scheme:dark){:root{--paper:#0f1a20;--panel:#16252d;--ink:#e6eef1;--muted:#9fb2bb;--line:#2c414c;--soil:#d1a77c;--grass:#7fcf96;--grassbg:#173324;--warn:#f0b66b;--warnbg:#33260f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.82;z-index:-1}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{font:700 clamp(1.5rem,4vw,2.1rem)/1.2 Georgia,"Iowan Old Style",serif;margin:0 0 6px}
+h2{font:700 1.3rem/1.3 Georgia,"Iowan Old Style",serif;margin:0 0 4px}
+h3{font-size:1rem;margin:18px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+nav a{padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:.88rem}
+nav a:hover,nav a:focus-visible{border-color:var(--grass);outline:2px solid var(--grass);outline-offset:1px}
+section{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--soil);border-radius:4px;padding:18px;margin:0 0 18px}
+.formula{background:var(--grassbg);border:1px solid var(--grass);border-radius:4px;padding:14px 16px;margin:10px 0;font-size:1.1rem;font-weight:600;color:var(--ink)}
+.note{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 12px;margin:12px 0;font-size:.93rem;border-radius:0 4px 4px 0}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--paper);font-weight:700}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--paper) 55%,transparent)}
+table.sortable th{cursor:pointer}
+table.sortable th:hover{text-decoration:underline}
+input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);min-width:0}
+input:focus-visible,select:focus-visible,th:focus-visible{outline:2px solid var(--grass);outline-offset:1px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:10px}
+.calc label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+.calc input,.calc select{width:100%}
+#out{margin-top:12px;font-weight:700;font-size:1.05rem;min-height:1.5em}
+.filter{width:100%;max-width:360px;margin:6px 0}
+ul{margin:6px 0;padding-left:20px}
+footer{color:var(--muted);font-size:.9rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+a{color:var(--grass)}
+@media (max-width:560px){section{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Cubic Yard Coverage Lookup</h1>
+<p class="sub">Depth, volume and area conversions for bulk landscaping materials, plus bag coverage, metric values and building/lot coverage formulas. All figures are geometric estimates for a flat, uniform layer.</p>
+<nav aria-label="Sections">
+<a href="#quick">Quick reference</a><a href="#calc">Calculator</a><a href="#depth">Depth chart</a><a href="#need">Yards needed</a><a href="#covers">Area covered</a><a href="#bags">Bags</a><a href="#shapes">Shapes</a><a href="#examples">Worked examples</a><a href="#rule">100 vs 108</a><a href="#units">Units</a><a href="#zoning">Lot coverage</a><a href="#mistakes">Mistakes</a>
+</nav>
+
+<section id="quick">
+<h2>Quick reference</h2>
+<div class="formula">Coverage (sq ft) = (Cubic yards × 324) ÷ Depth (inches)</div>
+<table>
+<thead><tr><th>Need to find</th><th>Formula</th><th>Units</th></tr></thead>
+<tbody>
+<tr><td>Coverage area</td><td>Area = (Volume × 324) ÷ Depth</td><td>ft², yd³, in</td></tr>
+<tr><td>Depth</td><td>Depth = (Volume × 324) ÷ Area</td><td>in, yd³, ft²</td></tr>
+<tr><td>Volume</td><td>Volume = (Area × Depth) ÷ 324</td><td>yd³, ft², in</td></tr>
+<tr><td>Metric</td><td>Area (m²) = Volume (m³) ÷ Depth (m)</td><td>m², m³, m</td></tr>
+</tbody></table>
+<p><strong>Why 324:</strong> 27 ft³ per yd³ ÷ (1/12 ft) = 324 ft² at 1 in deep. Divide 324 by the depth in inches for any other layer.</p>
+<p><strong>Memorize:</strong> 1 yd³ covers 324 sq ft at 1 in, 162 at 2 in, 108 at 3 in, 81 at 4 in.</p>
+<div class="note">Results do not include compaction, settling, spillage, uneven ground or supplier order increments. Ask the supplier how the material is measured.</div>
+</section>
+
+<section id="calc">
+<h2>Calculator</h2>
+<p class="sub">Pick what you want to find, then fill the other two fields.</p>
+<div class="calc">
+<div><label for="mode">Find</label><select id="mode"><option value="area">Coverage area (sq ft)</option><option value="vol">Volume needed (yd³)</option><option value="depth">Depth (in)</option></select></div>
+<div><label for="a">Area (sq ft)</label><input id="a" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="v">Volume (yd³)</label><input id="v" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="d">Depth (in)</label><input id="d" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section id="depth">
+<h2>Coverage by depth</h2>
+<p class="sub">Click a column header to sort.</p>
+<div class="tw"><table class="sortable">
+<thead><tr><th tabindex="0">Depth</th><th tabindex="0">Sq ft per 1 yd³</th><th tabindex="0">yd³ per 100 sq ft</th><th tabindex="0">yd³ per 1,000 sq ft</th><th tabindex="0">m² per 1 yd³</th></tr></thead>
+<tbody>
+<tr><td data-v='1'>1 in</td><td data-v='324.0'>324</td><td data-v='0.30864197530864196'>0.31</td><td data-v='3.0864197530864197'>3.09</td><td data-v='30.100584960000003'>30.10</td></tr>
+<tr><td data-v='1.5'>1.5 in</td><td data-v='216.0'>216</td><td data-v='0.46296296296296297'>0.46</td><td data-v='4.62962962962963'>4.63</td><td data-v='20.06705664'>20.07</td></tr>
+<tr><td data-v='2'>2 in</td><td data-v='162.0'>162</td><td data-v='0.6172839506172839'>0.62</td><td data-v='6.172839506172839'>6.17</td><td data-v='15.050292480000001'>15.05</td></tr>
+<tr><td data-v='2.5'>2.5 in</td><td data-v='129.6'>129.6</td><td data-v='0.7716049382716049'>0.77</td><td data-v='7.716049382716049'>7.72</td><td data-v='12.040233984'>12.04</td></tr>
+<tr><td data-v='3'>3 in</td><td data-v='108.0'>108</td><td data-v='0.9259259259259259'>0.93</td><td data-v='9.25925925925926'>9.26</td><td data-v='10.03352832'>10.03</td></tr>
+<tr><td data-v='4'>4 in</td><td data-v='81.0'>81</td><td data-v='1.2345679012345678'>1.23</td><td data-v='12.345679012345679'>12.35</td><td data-v='7.525146240000001'>7.53</td></tr>
+<tr><td data-v='5'>5 in</td><td data-v='64.8'>64.8</td><td data-v='1.5432098765432098'>1.54</td><td data-v='15.432098765432098'>15.43</td><td data-v='6.020116992'>6.02</td></tr>
+<tr><td data-v='6'>6 in</td><td data-v='54.0'>54</td><td data-v='1.8518518518518519'>1.85</td><td data-v='18.51851851851852'>18.52</td><td data-v='5.01676416'>5.02</td></tr>
+<tr><td data-v='8'>8 in</td><td data-v='40.5'>40.5</td><td data-v='2.4691358024691357'>2.47</td><td data-v='24.691358024691358'>24.69</td><td data-v='3.7625731200000003'>3.76</td></tr>
+<tr><td data-v='10'>10 in</td><td data-v='32.4'>32.4</td><td data-v='3.0864197530864197'>3.09</td><td data-v='30.864197530864196'>30.86</td><td data-v='3.010058496'>3.01</td></tr>
+<tr><td data-v='12'>12 in</td><td data-v='27.0'>27</td><td data-v='3.7037037037037037'>3.70</td><td data-v='37.03703703703704'>37.04</td><td data-v='2.50838208'>2.51</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="need">
+<h2>Cubic yards needed, by area and depth</h2>
+<label for="f1" class="sub">Filter by area</label><br>
+<input id="f1" class="filter" type="search" placeholder="e.g. 500" data-target="t-need">
+<div class="tw"><table id="t-need">
+<thead><tr><th>Area (sq ft)</th><th>1 in</th><th>2 in</th><th>3 in</th><th>4 in</th><th>6 in</th><th>8 in</th></tr></thead>
+<tbody>
+<tr><td>50</td><td>0.15</td><td>0.31</td><td>0.46</td><td>0.62</td><td>0.93</td><td>1.23</td></tr>
+<tr><td>100</td><td>0.31</td><td>0.62</td><td>0.93</td><td>1.23</td><td>1.85</td><td>2.47</td></tr>
+<tr><td>150</td><td>0.46</td><td>0.93</td><td>1.39</td><td>1.85</td><td>2.78</td><td>3.70</td></tr>
+<tr><td>200</td><td>0.62</td><td>1.23</td><td>1.85</td><td>2.47</td><td>3.70</td><td>4.94</td></tr>
+<tr><td>300</td><td>0.93</td><td>1.85</td><td>2.78</td><td>3.70</td><td>5.56</td><td>7.41</td></tr>
+<tr><td>500</td><td>1.54</td><td>3.09</td><td>4.63</td><td>6.17</td><td>9.26</td><td>12.35</td></tr>
+<tr><td>750</td><td>2.31</td><td>4.63</td><td>6.94</td><td>9.26</td><td>13.89</td><td>18.52</td></tr>
+<tr><td>1,000</td><td>3.09</td><td>6.17</td><td>9.26</td><td>12.35</td><td>18.52</td><td>24.69</td></tr>
+<tr><td>1,500</td><td>4.63</td><td>9.26</td><td>13.89</td><td>18.52</td><td>27.78</td><td>37.04</td></tr>
+<tr><td>2,000</td><td>6.17</td><td>12.35</td><td>18.52</td><td>24.69</td><td>37.04</td><td>49.38</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="covers">
+<h2>Area covered by a given volume (sq ft)</h2>
+<div class="tw"><table>
+<thead><tr><th>Material (yd³)</th><th>1 in</th><th>2 in</th><th>3 in</th><th>4 in</th><th>6 in</th></tr></thead>
+<tbody>
+<tr><td>0.5</td><td>162</td><td>81</td><td>54</td><td>40.5</td><td>27</td></tr>
+<tr><td>1</td><td>324</td><td>162</td><td>108</td><td>81</td><td>54</td></tr>
+<tr><td>2</td><td>648</td><td>324</td><td>216</td><td>162</td><td>108</td></tr>
+<tr><td>3</td><td>972</td><td>486</td><td>324</td><td>243</td><td>162</td></tr>
+<tr><td>5</td><td>1620</td><td>810</td><td>540</td><td>405</td><td>270</td></tr>
+<tr><td>10</td><td>3240</td><td>1620</td><td>1080</td><td>810</td><td>540</td></tr>
+<tr><td>15</td><td>4860</td><td>2430</td><td>1620</td><td>1215</td><td>810</td></tr>
+<tr><td>20</td><td>6480</td><td>3240</td><td>2160</td><td>1620</td><td>1080</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="bags">
+<h2>Bagged products</h2>
+<div class="formula">Bags = Required volume (ft³) ÷ Bag volume (ft³), rounded up</div>
+<div class="formula">Coverage per bag (sq ft) = (Bag ft³ × 12) ÷ Depth (in)</div>
+<div class="tw"><table>
+<thead><tr><th>Bag size (ft³)</th><th>Bags per 1 yd³</th><th>sq ft at 1 in</th><th>sq ft at 2 in</th><th>sq ft at 3 in</th><th>sq ft at 4 in</th></tr></thead>
+<tbody>
+<tr><td>0.5</td><td>54</td><td>6</td><td>3</td><td>2</td><td>1.5</td></tr>
+<tr><td>0.75</td><td>36</td><td>9</td><td>4.5</td><td>3</td><td>2.25</td></tr>
+<tr><td>1</td><td>27</td><td>12</td><td>6</td><td>4</td><td>3</td></tr>
+<tr><td>1.5</td><td>18</td><td>18</td><td>9</td><td>6</td><td>4.5</td></tr>
+<tr><td>2</td><td>14 (27 ÷ 2 = 13.5, rounded up)</td><td>24</td><td>12</td><td>8</td><td>6</td></tr>
+<tr><td>3</td><td>9</td><td>36</td><td>18</td><td>12</td><td>9</td></tr>
+</tbody></table></div>
+<p>Use the labeled bag volume, not the bag weight. If the package states its own coverage, use that.</p>
+</section>
+
+<section id="shapes">
+<h2>Measuring the area first</h2>
+<div class="tw"><table>
+<thead><tr><th>Shape</th><th>Area formula</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>Rectangle</td><td>Length × Width</td><td>Both in feet</td></tr>
+<tr><td>Circle</td><td>π × Radius²</td><td>Radius = diameter ÷ 2</td></tr>
+<tr><td>L-shape</td><td>Split into non-overlapping rectangles; add them</td><td>Overlaps are counted twice</td></tr>
+<tr><td>Zones with different depths</td><td>Calculate each zone separately</td><td>Do not average depths unless deliberate</td></tr>
+<tr><td>Square yards to square feet</td><td>× 9</td><td>Square yards are not cubic yards</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="examples">
+<h2>Worked examples</h2>
+<div class="tw"><table>
+<thead><tr><th>Case</th><th>Calculation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Rectangular bed 18 × 6 ft, 3 in</td><td>(108 × 3) ÷ 324</td><td>1.00 yd³</td></tr>
+<tr><td>6 yd³ spread at 4 in</td><td>(6 × 324) ÷ 4</td><td>486 sq ft</td></tr>
+<tr><td>10 yd³ over 1,000 sq ft</td><td>(10 × 324) ÷ 1,000</td><td>3.24 in average depth</td></tr>
+<tr><td>Circular bed, 14 ft diameter, 2 in</td><td>π × 7² = 153.94 sq ft; (153.94 × 2) ÷ 324</td><td>0.95 yd³</td></tr>
+<tr><td>L-shape 20×12 plus 8×6 ft, 3 in</td><td>288 sq ft; (288 × 3) ÷ 324</td><td>2.67 yd³</td></tr>
+<tr><td>10×10 patio, 4 in base</td><td>(100 × 4) ÷ 324</td><td>1.23 yd³ in place</td></tr>
+<tr><td>10×10 patio, 1 in bedding sand</td><td>(100 × 1) ÷ 324</td><td>0.31 yd³ in place</td></tr>
+</tbody></table></div>
+<p>Calculate base and bedding layers separately. Pavers are ordered by area or unit count, and compacted base may need a supplier-specific allowance.</p>
+</section>
+
+<section id="rule">
+<h2>100 sq ft vs 108 sq ft per yard at 3 in</h2>
+<p>108 sq ft is the exact geometric result. 100 sq ft is a rounded rule of thumb.</p>
+<div class="tw"><table>
+<thead><tr><th>Area at 3 in</th><th>Exact (÷ 108), yd³</th><th>Shortcut (÷ 100), yd³</th><th>Extra from shortcut, yd³</th><th>Overage</th></tr></thead>
+<tbody>
+<tr><td>250 sq ft</td><td>2.31</td><td>2.50</td><td>0.19</td><td>8.0%</td></tr>
+<tr><td>500 sq ft</td><td>4.63</td><td>5.00</td><td>0.37</td><td>8.0%</td></tr>
+<tr><td>1,000 sq ft</td><td>9.26</td><td>10.00</td><td>0.74</td><td>8.0%</td></tr>
+<tr><td>2,000 sq ft</td><td>18.52</td><td>20.00</td><td>1.48</td><td>8.0%</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="units">
+<h2>Unit conversions</h2>
+<div class="tw"><table>
+<thead><tr><th>Relationship</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>1 ft</td><td>12 in</td></tr>
+<tr><td>1 yd</td><td>3 ft</td></tr>
+<tr><td>1 yd²</td><td>9 ft²</td></tr>
+<tr><td>1 ft³</td><td>1,728 in³</td></tr>
+<tr><td>1 yd³</td><td>27 ft³ = 46,656 in³</td></tr>
+<tr><td>1 yd³</td><td>about 0.764555 m³</td></tr>
+<tr><td>1 in</td><td>0.0254 m (exact)</td></tr>
+<tr><td>1 yd³ at 1 in deep</td><td>324 ft², about 30.10 m²</td></tr>
+</tbody></table></div>
+<div class="note">Metric: convert cubic yards to cubic metres first, then divide by depth in metres. Never divide cubic yards by a metre depth.</div>
+</section>
+
+<section id="zoning">
+<h2>Building coverage, lot coverage and FAR</h2>
+<p>These compare area with area, not volume. Definitions vary by jurisdiction. Check the local zoning code for what counts.</p>
+<div class="tw"><table>
+<thead><tr><th>Measure</th><th>Formula</th><th>What it describes</th></tr></thead>
+<tbody>
+<tr><td>Material coverage</td><td>(yd³ × 324) ÷ depth in</td><td>Surface a volume of material covers</td></tr>
+<tr><td>Building coverage</td><td>(Footprint ÷ Lot area) × 100</td><td>Share of lot under a defined building footprint</td></tr>
+<tr><td>Lot coverage</td><td>(Counted area ÷ Lot area) × 100</td><td>Broader in some codes: decks, patios, walkways may count</td></tr>
+<tr><td>Floor area ratio</td><td>Gross floor area ÷ Lot area</td><td>Floor space relative to site size</td></tr>
+</tbody></table></div>
+<h3>Example (arithmetic only)</h3>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Calculation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Lot</td><td>50 × 120 ft</td><td>6,000 sq ft</td></tr>
+<tr><td>House + garage footprint</td><td>1,200 + 480</td><td>1,680 sq ft</td></tr>
+<tr><td>Coverage without patio</td><td>1,680 ÷ 6,000</td><td>28.0%</td></tr>
+<tr><td>Coverage if a 10×10 patio counts</td><td>1,780 ÷ 6,000</td><td>29.7%</td></tr>
+<tr><td>1,500 sq ft footprint, 5,000 sq ft lot, one story</td><td>Coverage 30%; FAR 1,500 ÷ 5,000</td><td>FAR 0.30</td></tr>
+<tr><td>Same footprint, second story added</td><td>Coverage 30%; FAR 3,000 ÷ 5,000</td><td>FAR 0.60</td></tr>
+</tbody></table></div>
+<div class="note">There is no universal permitted percentage. Ask the local planning office which surfaces count and what limit applies.</div>
+</section>
+
+<section id="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li>Choosing an area without choosing a depth.</li>
+<li>Mixing inches and feet in the 324 formula.</li>
+<li>Confusing square yards with cubic yards.</li>
+<li>Using 100 instead of 108 without recognizing the rounding.</li>
+<li>Using diameter instead of radius for circles.</li>
+<li>Applying one depth to zones with different requirements.</li>
+<li>Treating the geometric answer as a guaranteed order quantity.</li>
+<li>Assuming a patio or deck always counts toward lot coverage.</li>
+</ul>
+</section>
+
+<footer>
+Data compiled from and expanded on this guide: <a href="https://yardtoolshub.com/coverage-and-area/">coverage area formula, material coverage and building &amp; lot coverage</a>. Geometric estimates only; confirm material and zoning details locally.
+</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function calc(){
+var m=$("mode").value,a=parseFloat($("a").value),v=parseFloat($("v").value),d=parseFloat($("d").value),o=$("out"),r;
+$("a").disabled=m==="area";$("v").disabled=m==="vol";$("d").disabled=m==="depth";
+if(m==="area"){if(v>=0&&d>0){r=(v*324/d);o.textContent="Coverage: "+r.toFixed(2)+" sq ft"}else o.textContent=""}
+if(m==="vol"){if(a>=0&&d>=0&&$("a").value&&$("d").value){r=a*d/324;o.textContent="Volume: "+r.toFixed(2)+" yd³ ("+(r*27).toFixed(1)+" ft³)"}else o.textContent=""}
+if(m==="depth"){if(v>=0&&a>0){r=v*324/a;o.textContent="Average depth: "+r.toFixed(2)+" in"}else o.textContent=""}
+}
+["mode","a","v","d"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+document.querySelectorAll("table.sortable").forEach(function(t){
+var asc={};
+t.querySelectorAll("th").forEach(function(th,i){
+function go(){
+var b=t.tBodies[0],rows=Array.prototype.slice.call(b.rows);asc[i]=!asc[i];
+rows.sort(function(x,y){var p=parseFloat(x.cells[i].dataset.v||x.cells[i].textContent),q=parseFloat(y.cells[i].dataset.v||y.cells[i].textContent);return asc[i]?p-q:q-p});
+rows.forEach(function(r){b.appendChild(r)});
+}
+th.addEventListener("click",go);
+th.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+});
+});
+var f=$("f1");
+f.addEventListener("input",function(){
+var q=f.value.replace(/,/g,"").trim();
+Array.prototype.forEach.call($(f.dataset.target).tBodies[0].rows,function(r){r.style.display=(!q||r.cells[0].textContent.replace(/,/g,"").indexOf(q)>-1)?"":"none"});
+});
+})();
+</script>
+</body>
+</html>
